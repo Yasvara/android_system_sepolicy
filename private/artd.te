@@ -63,7 +63,15 @@ r_dir_file(artd, vendor_framework_file)
 # Read/write access to all compilation artifacts generated on device for apps'
 # primary dex'es. (/data/dalvik-cache/..., /data/app/.../oat/..., etc.)
 allow artd dalvikcache_data_file:dir { create_dir_perms relabelto };
-allow artd dalvikcache_data_file:file { create_file_perms relabelto };
+allow artd dalvikcache_data_file:file { create_file_perms relabelto ioctl };
+# Exclude `.art`/`.swap` from F2FS compression and release `.odex`/`.vdex` blocks.
+allowxperm artd dalvikcache_data_file:file ioctl {
+    FS_IOC_GETFLAGS
+    FS_IOC_SETFLAGS
+    F2FS_IOC_RELEASE_COMPRESS_BLOCKS
+    0xf51c
+    0xf51d
+};
 
 # Read access to the ART APEX data directory.
 # Needed for reading the boot image generated on device.

@@ -9,6 +9,7 @@ neverallow {
   -artd # compile secondary dex files
   -installd
   -mediaprovider_app
+  -padatd # atomic per-app F2FS compression
 } {
   app_data_file
   privapp_data_file
@@ -20,6 +21,7 @@ neverallow {
   -artd # compile secondary dex files
   -installd
   -mediaprovider_app
+  -padatd # atomic per-app F2FS compression
 } {
   app_data_file
   privapp_data_file
@@ -41,6 +43,7 @@ neverallow {
   -artd # compile secondary dex files
   -installd
   -mediaprovider_app
+  -padatd # atomic per-app F2FS compression
   -system_server
   -adbd
   -runas
