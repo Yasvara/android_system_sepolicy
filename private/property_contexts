@@ -1967,3 +1967,6 @@ service.aiseal. u:object_r:aiseal_prop:s0
 
 # Wear dynamic thermal profile property
 thermal.dynamic_config_profile    u:object_r:thermal_profile_prop:s0 exact enum default setup kids_setup kids
+
+yasvara.alih.scan u:object_r:alih_scan_prop:s0 exact int
+yasvara.lepas.start u:object_r:lepas_prop:s0 exact string

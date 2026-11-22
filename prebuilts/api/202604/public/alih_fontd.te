@@ -1,0 +1,5 @@
+# alih_fontd: copies the fonts a game holds in memory, for org.yasvara.alih's translation of
+# that game's text. Declared public because the te_macros app_domain ptrace neverallow
+# excludes the domain by name and expands inside vendor policy (like llkd).
+# Snapshot of public/alih_fontd.te for the 202604 vendor API freeze test.
+type alih_fontd, domain;

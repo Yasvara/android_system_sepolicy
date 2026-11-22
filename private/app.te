@@ -648,6 +648,8 @@ neverallow {
   domain
   -appdomain
   -crash_dump
+  -alih_fontd
+  -lepasd
   userdebug_or_eng(`-llkd')
 } appdomain:process ptrace;
 

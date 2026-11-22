@@ -1,0 +1,28 @@
+# alih_fontd: copies the fonts a game holds in memory, for org.yasvara.alih's translation of that
+# game's text. Started by init when system_server, which checks who asks, sets its property.
+# The domain type and its attribute set are split: public/alih_fontd.te declares the type
+# (te_macros' app_domain ptrace neverallow excludes it and expands inside vendor policy,
+# so the name must be vendor-visible), this file keeps the platform-private attributes.
+typeattribute alih_fontd coredomain;
+# Apps run in their own MLS categories.
+typeattribute alih_fontd mlstrustedsubject;
+type alih_fontd_exec, system_file_type, exec_type, file_type;
+init_daemon_domain(alih_fontd)
+
+type alih_fontd_data_file, file_type, data_file_type, core_data_file_type;
+system_internal_prop(alih_scan_prop)
+
+# Reading another uid's memory: process_vm_readv, and /proc/pid/pagemap (owner-only) and maps to
+# read it safely.
+allow alih_fontd self:global_capability_class_set { sys_ptrace dac_read_search };
+allow alih_fontd untrusted_app_all:process ptrace;
+allow alih_fontd untrusted_app_all:dir search;
+allow alih_fontd untrusted_app_all:file { open read getattr };
+
+allow alih_fontd alih_fontd_data_file:dir create_dir_perms;
+allow alih_fontd alih_fontd_data_file:file create_file_perms;
+get_prop(alih_fontd, alih_scan_prop)
+
+set_prop(system_server, alih_scan_prop)
+allow system_server alih_fontd_data_file:dir create_dir_perms;
+allow system_server alih_fontd_data_file:file { open read getattr unlink };

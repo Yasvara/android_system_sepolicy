@@ -1,0 +1,4 @@
+# lepasd: holds an armed game's fps cap at the panel's rate, from outside the game. Declared public
+# because the te_macros app_domain ptrace neverallow excludes the domain by name and expands inside
+# vendor policy (like llkd and alih_fontd).
+type lepasd, domain;

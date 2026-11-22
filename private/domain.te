@@ -1458,6 +1458,8 @@ neverallow {
   -init
   -runas
   -zygote
+  # Yasvara: the native root daemon starts the SHELL tier of an enrolled app.
+  userdebug_or_eng(`-yasvara_rootd')
 } shell:process { transition dyntransition };
 
 # Only domains spawned from zygote, runas and simpleperf_app_runner may have
@@ -1732,6 +1734,8 @@ neverallow {
   userdebug_or_eng(`-simpleperf_boot')
   -storaged
   -system_server
+  -alih_fontd
+  -lepasd
 } self:global_capability_class_set sys_ptrace;
 
 # Limit ability to generate hardware unique device ID attestations to priv_app_alls
@@ -1768,6 +1772,7 @@ neverallow {
   -appdomain
   -artd # compile secondary dex files
   -installd # creation of sandbox
+  -padatd # atomic per-app F2FS compression
 } {
   privapp_data_file
   app_data_file
@@ -1793,6 +1798,7 @@ neverallow {
   -native_app_zygote
   -artd # compile secondary dex files
   -installd
+  -padatd # atomic per-app F2FS compression
   -profman
   -rs # spawned by appdomain, so carryover the exception above
   -runas
@@ -1840,6 +1846,7 @@ neverallow {
   -appdomain
   -artd # compile secondary dex files
   -installd
+  -padatd # atomic per-app F2FS compression
   -rs # spawned by appdomain, so carryover the exception above
 } {
   privapp_data_file
@@ -1864,6 +1871,7 @@ neverallow {
   -app_zygote
   -artd # compile secondary dex files
   -installd
+  -padatd # atomic per-app F2FS compression
   -rs # spawned by appdomain, so carryover the exception above
 } {
   privapp_data_file
@@ -1876,6 +1884,7 @@ neverallow {
   -appdomain
   -artd # compile secondary dex files
   -installd # creation of sandbox
+  -padatd # atomic per-app F2FS compression
 } {
   privapp_data_file
   app_data_file
@@ -1886,6 +1895,7 @@ neverallow {
   domain
   -artd # compile secondary dex files
   -installd
+  -padatd # preserve SELinux labels during atomic copy
 } {
   privapp_data_file
   app_data_file
@@ -1998,6 +2008,7 @@ neverallow {
   -cppreopts
   -dex2oat
   -artd
+  -padatd
 } dalvikcache_data_file:file no_w_file_perms;
 
 neverallow {
@@ -2008,6 +2019,7 @@ neverallow {
   -dex2oat
   -zygote
   -artd
+  -padatd
 } dalvikcache_data_file:dir no_w_dir_perms;
 
 # Only authorized processes should be writing to /data/misc/apexdata/com.android.art as it
@@ -2066,6 +2078,7 @@ define(`dac_override_allowed', `{
   lmkd
   migrate_legacy_obb_data
   netd
+  padatd
   recovery
   rss_hwm_reset
   sdcardd
@@ -2089,6 +2102,8 @@ neverallow ~{
   traced_perf
   traced_probes
   heapprofd
+  alih_fontd
+  lepasd
 } self:global_capability_class_set dac_read_search;
 
 # Limit what domains can mount filesystems or change their mount flags.

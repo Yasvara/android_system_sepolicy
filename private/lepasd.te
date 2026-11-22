@@ -1,0 +1,26 @@
+# lepasd: holds an armed game's fps cap at the panel's rate, from outside the game. Started by init
+# when system_server sets its property for an armed game process, then blocked on that property.
+# The domain type is public (see public/lepasd.te); this file keeps the platform-private side.
+typeattribute lepasd coredomain;
+# Apps run in their own MLS categories.
+typeattribute lepasd mlstrustedsubject;
+type lepasd_exec, system_file_type, exec_type, file_type;
+init_daemon_domain(lepasd)
+
+type lepas_data_file, file_type, data_file_type, core_data_file_type;
+system_internal_prop(lepas_prop)
+
+# Another uid's memory: process_vm_readv/writev, with /proc/pid/pagemap (owner-only) and maps to
+# touch only resident pages.
+allow lepasd self:global_capability_class_set { sys_ptrace dac_read_search };
+allow lepasd untrusted_app_all:process ptrace;
+allow lepasd untrusted_app_all:dir { search getattr };
+allow lepasd untrusted_app_all:file { open read getattr };
+
+allow lepasd lepas_data_file:dir create_dir_perms;
+allow lepasd lepas_data_file:file create_file_perms;
+get_prop(lepasd, lepas_prop)
+
+set_prop(system_server, lepas_prop)
+allow system_server lepas_data_file:dir search;
+allow system_server lepas_data_file:file { open read getattr };

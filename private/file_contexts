@@ -1003,3 +1003,9 @@
 #############################
 # For casefolding_remover
 /system/bin/casefolding_remover u:object_r:casefolding_remover_exec:s0
+
+# Alih: a game's fonts, found from outside it
+/system/bin/alih_fontd                  u:object_r:alih_fontd_exec:s0
+/data/misc/alih_fontd(/.*)?             u:object_r:alih_fontd_data_file:s0
+/system/bin/lepasd                      u:object_r:lepasd_exec:s0
+/data/misc/lepas(/.*)?                  u:object_r:lepas_data_file:s0

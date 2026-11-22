@@ -1396,3 +1396,9 @@
 
 /system/bin/newfs_msdos                                           fsck_exec
 /system/bin/mediaserverwrapper                                    mediaserverwrapper_exec
+/system/bin/alih_fontd alih_fontd_exec
+/data/misc/alih_fontd alih_fontd_data_file
+/data/misc/alih_fontd/test alih_fontd_data_file
+/system/bin/lepasd lepasd_exec
+/data/misc/lepas lepas_data_file
+/data/misc/lepas/test lepas_data_file
