@@ -1,0 +1,4 @@
+# Yasvara native root: the daemon's domain is declared here, in the platform
+# policy, so that the neverallow exemptions in domain.te can name it. Everything it may do is in
+# vendor/yasvara/sepolicy/private/yasvara_root.te (system_ext).
+type yasvara_rootd, domain, coredomain, mlstrustedsubject;
