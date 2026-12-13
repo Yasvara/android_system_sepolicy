@@ -1499,9 +1499,6 @@ ro.bootanim.quiescent.enabled u:object_r:bootanim_config_prop:s0 exact bool
 ro.gms.dck.eligible_wcc u:object_r:dck_prop:s0 exact int
 ro.gms.dck.se_capability u:object_r:dck_prop:s0 exact int
 
-###mediaserver 64 bit enable flag
-ro.mediaserver.64b.enable u:object_r:vendor_medsrv_set_64b:s0 exact bool
-
 # virtualization service properties
 virtualizationservice.state.last_cid u:object_r:virtualizationservice_prop:s0 exact uint
 

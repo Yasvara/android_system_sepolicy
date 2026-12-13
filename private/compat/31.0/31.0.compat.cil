@@ -6,8 +6,6 @@
 ;; so add it for compatibility with older vendor images.
 (allow domain ashmem_libcutils_device (chr_file (open)))
 
-(type vendor_qvr_hidraw_device)
-(typeattributeset dev_type (vendor_qvr_hidraw_device))
-
-(allow system_server vendor_qvr_hidraw_device (dir (open getattr read search ioctl lock watch watch_reads)))
-(allow system_server vendor_qvr_hidraw_device (chr_file (getattr open read ioctl lock map watch watch_reads append write)))
+;; Suppress benign audit violations from mmd's zram writeback/prefetch due to
+;; vendor tmpfs_domain files mapped into app processes.
+(dontaudit mmd fs_type (file (write)))
