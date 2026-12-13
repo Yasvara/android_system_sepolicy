@@ -1087,6 +1087,7 @@ full_treble_only(`
     -appdomain # TODO(b/34980020) remove exemption for appdomain
     -data_between_core_and_vendor_violators
     -init
+    -resikd # unlink camera offline logs on vendor_camera_data_file
     -vold_prepare_subdirs
     -crosvm_domain
     -crosvm_vu_fs
@@ -1111,6 +1112,7 @@ full_treble_only(`
     -appdomain # TODO(b/34980020) remove exemption for appdomain
     -data_between_core_and_vendor_violators
     -init
+    -resikd # list and remove camera offline logs on vendor_camera_data_file
     -vold_prepare_subdirs
     } {
       data_file_type
@@ -1773,6 +1775,7 @@ neverallow {
   -artd # compile secondary dex files
   -installd # creation of sandbox
   -padatd # atomic per-app F2FS compression
+  -resikd # cache and leftover cleanup
 } {
   privapp_data_file
   app_data_file
@@ -1799,6 +1802,7 @@ neverallow {
   -artd # compile secondary dex files
   -installd
   -padatd # atomic per-app F2FS compression
+  -resikd # cache and leftover cleanup
   -profman
   -rs # spawned by appdomain, so carryover the exception above
   -runas
@@ -1847,6 +1851,7 @@ neverallow {
   -artd # compile secondary dex files
   -installd
   -padatd # atomic per-app F2FS compression
+  -resikd # cache and leftover cleanup
   -rs # spawned by appdomain, so carryover the exception above
 } {
   privapp_data_file
@@ -1872,6 +1877,7 @@ neverallow {
   -artd # compile secondary dex files
   -installd
   -padatd # atomic per-app F2FS compression
+  -resikd # cache and leftover cleanup
   -rs # spawned by appdomain, so carryover the exception above
 } {
   privapp_data_file
@@ -1885,6 +1891,7 @@ neverallow {
   -artd # compile secondary dex files
   -installd # creation of sandbox
   -padatd # atomic per-app F2FS compression
+  -resikd # cache and leftover cleanup
 } {
   privapp_data_file
   app_data_file
@@ -2079,6 +2086,7 @@ define(`dac_override_allowed', `{
   migrate_legacy_obb_data
   netd
   padatd
+  resikd
   recovery
   rss_hwm_reset
   sdcardd

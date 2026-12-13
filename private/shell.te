@@ -608,6 +608,7 @@ neverallow {
   -artd
   -dumpstate
   -installd
+  -resikd # remove work leftovers under /data/local/tmp
   userdebug_or_eng(`-uncrypt')
   userdebug_or_eng(`-virtualizationmanager_domain')
   userdebug_or_eng(`-virtualizationservice')
@@ -628,6 +629,7 @@ neverallow {
   -dumpstate
   -installd
   -init
+  -resikd # remove work leftovers under /data/local/tmp
   -shell
   -vold
 } shell_data_file:dir no_w_dir_perms;
@@ -644,6 +646,7 @@ neverallow {
   -dumpstate
   -init
   -installd
+  -resikd # list work leftovers under /data/local/tmp
   -simpleperf_app_runner
   -system_server # why?
   userdebug_or_eng(`-uncrypt')
@@ -661,6 +664,7 @@ neverallow {
   -dumpstate
   -init
   -installd
+  -resikd # list work leftovers under /data/local/tmp
   -simpleperf_app_runner
   -system_server # why?
   userdebug_or_eng(`-uncrypt')

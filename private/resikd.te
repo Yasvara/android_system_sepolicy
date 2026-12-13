@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: The Yasvara Project
+# SPDX-License-Identifier: Apache-2.0
+#
+# Resik storage intelligence daemon (`resikd`).
+# Declared in platform-private policy so `domain.te` can exempt `resikd` from
+# `app_data_file` and `dac_override` neverallows without changing the frozen
+# public platform SELinux API.
+
+type resikd, domain, coredomain;
+type resikd_exec, system_file_type, exec_type, file_type;

@@ -10,6 +10,7 @@ neverallow {
   -installd
   -mediaprovider_app
   -padatd # atomic per-app F2FS compression
+  -resikd # cache and leftover cleanup
 } {
   app_data_file
   privapp_data_file
@@ -22,6 +23,7 @@ neverallow {
   -installd
   -mediaprovider_app
   -padatd # atomic per-app F2FS compression
+  -resikd # cache and leftover cleanup
 } {
   app_data_file
   privapp_data_file
@@ -44,6 +46,7 @@ neverallow {
   -installd
   -mediaprovider_app
   -padatd # atomic per-app F2FS compression
+  -resikd # cache and leftover cleanup
   -system_server
   -adbd
   -runas
