@@ -1438,7 +1438,6 @@
 /second_stage_resources/overlay_remounter                         overlay_remounter_exec
 
 /system/bin/newfs_msdos                                           fsck_exec
-/system/bin/mediaserverwrapper                                    mediaserverwrapper_exec
 /system/bin/alih_fontd alih_fontd_exec
 /data/misc/alih_fontd alih_fontd_data_file
 /data/misc/alih_fontd/test alih_fontd_data_file

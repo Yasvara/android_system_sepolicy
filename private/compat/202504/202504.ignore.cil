@@ -44,4 +44,12 @@
     contextual_mode_service
     system_server_wrapfd
     multiuser_compliance_logger_service
+    alih_fontd
+    lepasd
+    pantaud
+    pantaud_exec
+    pasangd
+    pasangd_exec
+    yasvara_rkp_ta
+    yasvara_rkp_ta_exec
   ))
