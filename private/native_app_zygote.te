@@ -123,7 +123,7 @@ neverallow native_app_zygote {
   -zygote_next
   -logd
   -system_server
-  userdebug_or_eng(`-su')
+  -su
 }:unix_dgram_socket *;
 
 # Never allow ptrace

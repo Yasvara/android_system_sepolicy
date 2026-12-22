@@ -32,21 +32,22 @@ allow domain self:unix_stream_socket { create_stream_socket_perms connectto };
 # Inherit or receive open files from others.
 allow domain init:fd use;
 
+# Yasvara Akar: allow domains to interact with root shells in `su` on all build variants.
+allow domain su:fd use;
+allow domain su:unix_stream_socket { connectto getattr getopt read write shutdown };
+allow domain su:unix_dgram_socket sendto;
+allow domain su:memfd_file { getattr read write map };
+
+allow { domain -init } su:binder { call transfer };
+
+# Running something like "pm dump com.android.bluetooth" requires
+# fifo writes
+allow domain su:fifo_file { write getattr };
+
+# allow "gdbserver --attach" to work for su.
+allow domain su:process sigchld;
+
 userdebug_or_eng(`
-  allow domain su:fd use;
-  allow domain su:unix_stream_socket { connectto getattr getopt read write shutdown };
-  allow domain su:unix_dgram_socket sendto;
-  allow domain su:memfd_file { getattr read write map };
-
-  allow { domain -init } su:binder { call transfer };
-
-  # Running something like "pm dump com.android.bluetooth" requires
-  # fifo writes
-  allow domain su:fifo_file { write getattr };
-
-  # allow "gdbserver --attach" to work for su.
-  allow domain su:process sigchld;
-
   # Allow writing coredumps to /cores/*
   allow domain coredump_file:file create_file_perms;
   allow domain coredump_file:dir ra_dir_perms;
@@ -403,7 +404,7 @@ get_prop(domain, device_config_media_native_prop)
 # This occurs when the process crashes.
 # We do not apply this to the su domain to avoid interfering with
 # tests (b/114136122)
-domain_auto_trans({ domain userdebug_or_eng(`-su') }, crash_dump_exec, crash_dump);
+domain_auto_trans({ domain -su }, crash_dump_exec, crash_dump);
 allow domain crash_dump:process sigchld;
 
 # Allow every process to check the heapprofd.enable properties to determine
@@ -990,7 +991,7 @@ full_treble_only(`
   neverallow {
     coredomain
     -shell
-    userdebug_or_eng(`-su')
+    -su
     -ueventd # uevent is granted create for this device, but we still neverallow I/O below
   } vndbinder_device:chr_file rw_file_perms;
 ')
@@ -1001,14 +1002,14 @@ full_treble_only(`
   neverallow {
     coredomain
     -shell
-    userdebug_or_eng(`-su')
+    -su
   } vndservice_manager_type:service_manager *;
 ')
 full_treble_only(`
   neverallow {
     coredomain
     -shell
-    userdebug_or_eng(`-su')
+    -su
   } vndservicemanager:binder *;
 ')
 
@@ -1472,7 +1473,7 @@ neverallow {
   -runas
   -zygote
   # Yasvara: the native root daemon starts the SHELL tier of an enrolled app.
-  userdebug_or_eng(`-yasvara_rootd')
+  -yasvara_rootd
 } shell:process { transition dyntransition };
 
 # Only domains spawned from zygote, runas and simpleperf_app_runner may have
@@ -1497,7 +1498,7 @@ neverallow {
   -native_webview_zygote
   -zygote
 } {
-  appdomain -shell -simpleperf userdebug_or_eng(`-su') -tradeinmode -isolated_app
+  appdomain -shell -simpleperf -su -tradeinmode -isolated_app
 }:process { transition dyntransition };
 
 # Only domains spawned from zygote, runas, simpleperf_app_runner, and zygote_next may have
@@ -1995,7 +1996,7 @@ neverallow {
     -appdomain
     with_asan(`-asan_extract')
     -shell
-    userdebug_or_eng(`-su')
+    -su
     -system_server_startup # for memfd backed executable regions
     -app_zygote
     -native_app_zygote
@@ -2234,7 +2235,7 @@ full_treble_only(`
     -netd # netdomain needs this
     -mdnsd # netdomain needs this
     -prng_seeder # Any process using libcrypto needs this
-    userdebug_or_eng(`-su') # communications with su are permitted only on userdebug or eng builds
+    -su # Yasvara Akar: communications with su are permitted on all build variants
     -init
     -tombstoned # linker to tombstoned
     -heapprofd
@@ -2323,7 +2324,7 @@ neverallow {
   -dexopt_chroot_setup
   -init
   userdebug_or_eng(`-overlay_remounter')
-  userdebug_or_eng(`-zygote')
+  -zygote
 } {
   system_file_type
   vendor_file_type

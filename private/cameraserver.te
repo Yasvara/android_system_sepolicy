@@ -28,8 +28,6 @@ allow cameraserver appdomain:memfd_file { getattr map read write };
 
 hal_client_domain(cameraserver, hal_camera)
 allow cameraserver hal_camera_server:process signal;
-# Stop the vendor camera provider after the last client disconnects.
-set_prop(cameraserver, ctl_interface_stop_prop)
 hal_client_domain(cameraserver, hal_graphics_allocator)
 
 allow cameraserver dmabuf_system_heap_device:chr_file r_file_perms;

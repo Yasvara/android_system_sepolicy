@@ -253,6 +253,7 @@ allow init cgroup_desc_file:file r_file_perms;
 allow init vendor_cgroup_desc_file:file r_file_perms;
 allow init cgroup_v2:dir { mounton create_dir_perms};
 allow init cgroup_v2:file rw_file_perms;
+allow init cgroup_app:dir { rmdir remove_name search };
 
 # /config
 allow init configfs:dir mounton;

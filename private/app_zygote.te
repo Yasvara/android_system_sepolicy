@@ -165,7 +165,7 @@ neverallow app_zygote {
   -app_zygote
   -logd
   -system_server
-  userdebug_or_eng(`-su')
+  -su
 }:unix_dgram_socket *;
 
 neverallow app_zygote {
@@ -173,7 +173,7 @@ neverallow app_zygote {
   -app_zygote
   -prng_seeder
   -tombstoned # for crash_dump_fallback
-  userdebug_or_eng(`-su')
+  -su
 }:unix_stream_socket *;
 
 # Never allow ptrace

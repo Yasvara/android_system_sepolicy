@@ -498,7 +498,7 @@ neverallow vold {
   -system_server
   -tee
   -storageproxyd_system
-  userdebug_or_eng(`-su')
+  -su
 }:binder call;
 
 neverallow vold fsck_exec:file execute_no_trans;

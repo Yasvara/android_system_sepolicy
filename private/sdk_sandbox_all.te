@@ -131,7 +131,7 @@ neverallow sdk_sandbox_all {
     -netd
     -logd
     -adbd
-    userdebug_or_eng(`-su')
+    -su
     # needed for profiling
     -traced
     -traced_perf

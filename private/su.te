@@ -1,14 +1,17 @@
+# Yasvara Akar: `su` domain is available across user, userdebug, and eng builds
+# as the execution context for root shells spawned by yasvara_rootd.
+typeattribute su coredomain;
+
+# Exempt coredomain `su` from Treble labeling tests (b/493040969)
+typeattribute su treble_labeling_violators;
+
+# Yasvara Akar: shell -> su direct transition removed;
+# shell root operates via /system/xbin/su -> yasvara_su -> yasvara_rootd.
+# Allow dumpstate to call su on userdebug / eng builds to collect
+# additional information.
 userdebug_or_eng(`
-  typeattribute su coredomain;
-
-  # Exempt userdebug-only coredomains from Treble labeling tests (b/493040969)
-  typeattribute su treble_labeling_violators;
-
-  # Yasvara Akar: shell -> su direct transition removed;
-  # shell root operates via /system/xbin/su -> yasvara_su -> yasvara_rootd.
-  # Allow dumpstate to call su on userdebug / eng builds to collect
-  # additional information.
   domain_auto_trans(dumpstate, su_exec, su)
+')
 
   # Make sure that dumpstate runs the same from the "su" domain as
   # from the "init" domain.
@@ -144,4 +147,3 @@ userdebug_or_eng(`
   typeattribute su hal_wifi_client;
   typeattribute su hal_wifi_hostapd_client;
   typeattribute su hal_wifi_supplicant_client;
-')
