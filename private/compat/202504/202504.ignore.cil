@@ -52,4 +52,5 @@
     pasangd_exec
     yasvara_rkp_ta
     yasvara_rkp_ta_exec
+    yasvara_rkp_ta_socket
   ))
